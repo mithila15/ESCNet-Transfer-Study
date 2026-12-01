@@ -1,0 +1,43 @@
+{
+  "phase": "escnet-transfer",
+  "official_revision": "14d16160c23a36f29a8cf23cc193d058ddf9c810",
+  "checkpoint_sha256": "4d2d57a61f51d70aad197270dfb68e58e739381d8122e380d7ad8659420bce1f",
+  "manifest_sha256": "af2cd10f1a6db6f8c474493c751e860c40009025b35a6cc53d9baaa7f5f9aa7f",
+  "implementation_sha256": {
+    "deploy/run_escnet_transfer.py": "680e134050d5aa5621bbda2efd1187e45bd7b8be838fe478e6b403d8d0a1a7c3",
+    "deploy/escnet_transfer.py": "0cb9c76dde863175d24976f9b9bdd7b8147fa9779fcf26dc6096eff1f38134d4",
+    "deploy/prepare_escnet_assets.py": "69c158f8561c838f4fc209a59cde9446b52a8d2f321b4e7547c8b2465239aae7",
+    "deploy/zoom_branch_effects_core.py": "16a7c69b01fc68d13d5c5bbf6c982d5e3292f928e377eb633ff53cf1ac4988dd",
+    "deploy/evaluate_zoom_branch_effects.py": "2e4046f716bc1d4a2aa1e9b56db0f9efd9cfc128ed3ddbeb41f926212d0c777c",
+    "fsa_study/benchmark.py": "9108567b5057744a0ff888f6c9c1db87d7c1d2f71dc01444f708a9fa777c0836",
+    "fsa_study/data.py": "0ba206079a0fd29be0f4512d726a1ea349752d990ce961f92ab7e095edbda129",
+    "fsa_study/engine.py": "9ebe9d4f285179741a6acf16d58a4977fd3f26fd63cfc795cc9ba6be3e1fbecb",
+    "fsa_study/metrics.py": "f9093f745df73b5df8e0b9da3a91ff54441f47094cac9279f4c4be869ff68e22",
+    "fsa_study/generators.py": "075861647df3a82089d88caffe6dd2e7f2b47ef9d1e0ad509cacaaa76c4039b6",
+    "fsa_study/utilizers.py": "f4b71a5988d47f5e15fc3f30e37179ed724a619d8103a78ed428251892a215a4",
+    "fsa_study/overlap.py": "5a0657eebe40a2a728a6c29445286b143c0f4b8926d44a292a433b328075d755",
+    "fsa_study/training_protocol.py": "bf4e74f31a3d75d2fd81f2d3e5305db57f1bc94ad65c6e51459c2c574bfa8a35"
+  },
+  "seed": 3407,
+  "epochs": 20,
+  "input_size": 416,
+  "batch_size": 4,
+  "lr": 1e-05,
+  "optimizer": "AdamW, fixed LR, weight decay 0.00015",
+  "selection": "fixed final epoch",
+  "arms": [
+    "native",
+    "same_grid",
+    "pseudo_scale"
+  ],
+  "readouts": [
+    "official",
+    "native",
+    "same_grid",
+    "pseudo_scale"
+  ],
+  "trainable": "mask decoder in all arms; optional x4 mask-only adapter",
+  "input_protocol": "OpenCV RGB/linear resize 416, ToTensor and ImageNet normalize; shared seeded H/V flips in training",
+  "loss": "official 4 mask logits with weights .5/.7/.9/1.1; BCE + soft IoU (eps 1e-6)",
+  "test_protocol": "official final sigmoid >=0.5, then bilinear align_corners=True resize to original GT, ToPILImage uint8 truncation; PySODMetrics per-image S/wF/MAE; equal-weight four-dataset macro"
+}

@@ -1,0 +1,50 @@
+{
+  "phase": "escnet-transfer",
+  "status": "complete",
+  "device": "cuda:0",
+  "stage": "complete",
+  "train_pairs": 4040,
+  "test_pairs": 6473,
+  "initial_parity_max_abs": {
+    "native": 0.0,
+    "same_grid": 0.0,
+    "pseudo_scale": 0.0
+  },
+  "parameters": {
+    "official": {
+      "total": 68640556,
+      "trainable": 0,
+      "frozen": 68640556
+    },
+    "native": {
+      "total": 68640556,
+      "trainable": 4767955,
+      "frozen": 63872601,
+      "mask_decoder": 4767955,
+      "added": 0
+    },
+    "same_grid": {
+      "total": 68693453,
+      "trainable": 4820852,
+      "frozen": 63872601,
+      "mask_decoder": 4767955,
+      "added": 52897
+    },
+    "pseudo_scale": {
+      "total": 68693453,
+      "trainable": 4820852,
+      "frozen": 63872601,
+      "mask_decoder": 4767955,
+      "added": 52897
+    }
+  },
+  "epoch": 20,
+  "completed_epochs": 20,
+  "trained_images_this_epoch": 4040,
+  "mean_training_loss": {
+    "native": 0.6536665009094937,
+    "same_grid": 0.6536864678458412,
+    "pseudo_scale": 0.6536328624380697
+  },
+  "evaluated_images": 6473
+}
